@@ -69,7 +69,7 @@ defmodule KineticEcto.ChangesetValidations do
     do: Enum.reduce(fields, changeset, &validate_immutable(&2, &1, opts))
 
   def validate_immutable(changeset, field, opts) do
-    # data_value? and change_value? are asymmetric because we want to permit the
+    # `data_value?` and `change_value?` are asymmetric because we want to permit the
     # replacement of a blank value with a non-blank value, but we do not want to permit
     # the inverse.
     data_value = Map.get(changeset.data, field)
@@ -104,17 +104,20 @@ defmodule KineticEcto.ChangesetValidations do
   defp validate_some_required(changeset, fields, min, max, count, opts) when min < 0,
     do: validate_some_required(changeset, fields, 0, max, count, opts)
 
-  defp validate_some_required(changeset, fields, min, max, count, opts) when is_integer(max) and max < 1,
-    do: validate_some_required(changeset, fields, min, 1, count, opts)
+  defp validate_some_required(changeset, fields, min, max, count, opts)
+       when is_integer(max) and max < 1,
+       do: validate_some_required(changeset, fields, min, 1, count, opts)
 
   defp validate_some_required(changeset, fields, min, max, count, opts) when min > count,
     do: validate_some_required(changeset, fields, count, max, count, opts)
 
-  defp validate_some_required(changeset, fields, min, max, count, opts) when is_integer(max) and max > count,
-    do: validate_some_required(changeset, fields, min, count, count, opts)
+  defp validate_some_required(changeset, fields, min, max, count, opts)
+       when is_integer(max) and max > count,
+       do: validate_some_required(changeset, fields, min, count, count, opts)
 
-  defp validate_some_required(changeset, fields, min, max, count, opts) when is_integer(max) and max < min,
-    do: validate_some_required(changeset, fields, min, min, count, opts)
+  defp validate_some_required(changeset, fields, min, max, count, opts)
+       when is_integer(max) and max < min,
+       do: validate_some_required(changeset, fields, min, min, count, opts)
 
   defp validate_some_required(changeset, _fields, 0, nil, _count, _opts), do: changeset
 
@@ -125,9 +128,14 @@ defmodule KineticEcto.ChangesetValidations do
     present = Enum.count(fields, &field_present?(changeset, &1))
 
     case {present < min, is_integer(max) and present > max} do
-      {true, _} -> validate_some_required_errors(changeset, fields, min, max, opts, :minimum_message)
-      {_, true} -> validate_some_required_errors(changeset, fields, min, max, opts, :maximum_message)
-      _ -> changeset
+      {true, _} ->
+        validate_some_required_errors(changeset, fields, min, max, opts, :minimum_message)
+
+      {_, true} ->
+        validate_some_required_errors(changeset, fields, min, max, opts, :maximum_message)
+
+      _ ->
+        changeset
     end
   end
 

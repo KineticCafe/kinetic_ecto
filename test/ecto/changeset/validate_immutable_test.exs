@@ -72,9 +72,17 @@ defmodule KineticEcto.ChangesetValidations.ValidateImmutableTest do
 
     defp put_color(changeset), do: Changeset.put_change(changeset, :color, "#fff")
     defp put_url(changeset), do: Changeset.put_change(changeset, :url, "https://example.com")
-    defp put_rgba(changeset), do: Changeset.put_embed(changeset, :rgba, %{red: 0.9, green: 0.8, blue: 0.7, alpha: 0.3})
+
+    defp put_rgba(changeset),
+      do: Changeset.put_embed(changeset, :rgba, %{red: 0.9, green: 0.8, blue: 0.7, alpha: 0.3})
 
     defp put_hsla(changeset),
-      do: Changeset.put_embed(changeset, :hsla, %{hue: 0.9, saturation: 0.8, luminance: 0.7, alpha: 0.3})
+      do:
+        Changeset.put_embed(changeset, :hsla, %{
+          hue: 0.9,
+          saturation: 0.8,
+          luminance: 0.7,
+          alpha: 0.3
+        })
   end
 end

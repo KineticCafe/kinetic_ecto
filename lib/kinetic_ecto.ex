@@ -76,7 +76,6 @@ defmodule KineticEcto do
     cond do
       Enumerable.impl_for(value) -> Enum.empty?(value)
       is_struct(value) -> false
-      is_map(value) -> map_size(value) == 0
       true -> false
     end
   end
